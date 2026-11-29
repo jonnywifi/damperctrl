@@ -6,7 +6,8 @@ substitutions:
   zone: "0"
   maxbrightness: "0.0"
   max_steps: "2000"  # Total steps for full range
-  version: "0.74"
+  home_steps: "2600"  # Homing travel: full range + 30% overtravel so the blade always reaches the closed stop
+  version: "0.75"
   
 esphome:
   name: "${name}"
@@ -208,10 +209,10 @@ switch:
           position: 0
       - stepper.set_target:
           id: my_stepper
-          target: -2000  # Make sure the vent is fully closed (homed)
+          target: -${home_steps}  # Overdrive past closed; the motor skips at the stop (homed)
       - while:
           condition:
-            lambda: 'return id(my_stepper).current_position != -2000;'
+            lambda: 'return id(my_stepper).current_position != -${home_steps};'
           then:
             - delay: 100ms  # Adjust this delay as needed
       - stepper.report_position:
