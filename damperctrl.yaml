@@ -61,9 +61,7 @@ ota:
 
 api:
   reboot_timeout: 0s
-  # password: !secret api_password
-  encryption:
-    key: tghTNoyZDToJo3NldW6A102PI5U/skYb/RLz/LOT+2U=
+  # Each device config sets its own api: encryption: key (kept out of this public repo)
   services:
     - service: vent_open_pcnt
       variables:
